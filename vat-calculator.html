@@ -5,12 +5,10 @@
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Morocco VAT Calculator — Add or Remove VAT | QueckBiz</title>
-  <meta name="description" content="Calculate Moroccan VAT in one click: convert a price excluding VAT to including VAT or the reverse, with 20%, 14%, 10% and 7% rates. Free, no sign-up.">
+  <title>VAT, GST &amp; Sales Tax Calculator — UK, Australia, US | QueckBiz</title>
+  <meta name="description" content="Add or remove VAT, GST or sales tax in one click. Presets for UK VAT (20%, 5%, 0%), Australian GST (10%) and US sales tax with your own rate. Free, no sign-up.">
   <link rel="canonical" href="https://queckbiz.com/vat-calculator">
   <link rel="alternate" hreflang="en" href="https://queckbiz.com/vat-calculator">
-  <link rel="alternate" hreflang="ar" href="https://queckbiz.com/ar/vat-calculator">
-  <link rel="alternate" hreflang="fr" href="https://queckbiz.com/fr/vat-calculator">
   <link rel="alternate" hreflang="x-default" href="https://queckbiz.com/vat-calculator">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -19,8 +17,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://queckbiz.com/vat-calculator">
-  <meta property="og:title" content="Morocco VAT Calculator — Add or Remove VAT | QueckBiz">
-  <meta property="og:description" content="Calculate Moroccan VAT in one click: convert a price excluding VAT to including VAT or the reverse, with 20%, 14%, 10% and 7% rates. Free, no sign-up.">
+  <meta property="og:title" content="VAT, GST &amp; Sales Tax Calculator — UK, Australia, US | QueckBiz">
+  <meta property="og:description" content="Add or remove VAT, GST or sales tax in one click. Presets for UK VAT (20%, 5%, 0%), Australian GST (10%) and US sales tax with your own rate. Free, no sign-up.">
   <meta property="og:image" content="https://queckbiz.com/og-image.png">
   <meta property="og:site_name" content="QueckBiz">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-69NGYE9520"></script>
@@ -38,26 +36,34 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "How do I calculate 20% VAT on a net price?",
+   "name": "How do I add VAT or GST to a price?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Multiply the net price by 0.20 to get the VAT, then add it to the net price (or multiply directly by 1.20)."
+    "text": "Multiply the net price by 1 plus the rate: by 1.20 for 20% UK VAT, by 1.10 for 10% Australian GST. The tax is the difference between the two prices."
    }
   },
   {
    "@type": "Question",
-   "name": "How do I get the net price from a gross price?",
+   "name": "How do I remove VAT or GST from a price that already includes it?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Divide the gross price by 1 plus the rate: by 1.20 for 20%, by 1.10 for 10%."
+    "text": "Divide the gross price by 1 plus the rate, so £120 including 20% VAT is £120 ÷ 1.20 = £100. Subtracting 20% of the gross gives the wrong answer."
    }
   },
   {
    "@type": "Question",
-   "name": "What are the VAT rates in Morocco?",
+   "name": "What are the VAT and GST rates in the UK and Australia?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Commonly applied rates are 20%, 14%, 10% and 7% depending on the product or service. They change with finance laws: check the rate currently in force."
+    "text": "The UK standard VAT rate is 20%, with a 5% reduced rate and a 0% zero rate for some goods and services. Australian GST is 10% on most goods and services. Rates and exemptions can change, so check gov.uk or ato.gov.au."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a federal sales tax in the US?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Sales tax in the US is set by states, counties and cities, so the rate depends on where you sell. Enter your local combined rate in the calculator."
    }
   },
   {
@@ -75,7 +81,7 @@
 {
  "@context": "https://schema.org",
  "@type": "WebApplication",
- "name": "Morocco VAT Calculator",
+ "name": "VAT, GST & Sales Tax Calculator",
  "url": "https://queckbiz.com/vat-calculator",
  "applicationCategory": "BusinessApplication",
  "operatingSystem": "Any",
@@ -83,7 +89,7 @@
  "offers": {
   "@type": "Offer",
   "price": "0",
-  "priceCurrency": "MAD"
+  "priceCurrency": "USD"
  }
 }
   </script>
@@ -175,9 +181,9 @@
   </header>
   <main>
 
-<h1>Morocco VAT Calculator</h1>
-    <div class="card"><div class="grid-2"><div style="grid-column:1/-1"><label for="vMode">What do you want to calculate?</label><select id="vMode"><option value="add">Price excl. VAT → incl. VAT (add VAT)</option><option value="remove">Price incl. VAT → excl. VAT (remove VAT)</option></select></div><div><label for="vAmount">Amount</label><input type="number" id="vAmount" min="0" step="0.01" inputmode="decimal" placeholder="1000"></div><div><label for="vCur">Currency</label><select id="vCur"><option value="MAD">MAD</option><option value="EUR">EUR</option><option value="USD">USD</option></select></div><div><label for="vRate">VAT rate</label><select id="vRate"><option>20</option><option>14</option><option>10</option><option>7</option><option value="0">0</option><option value="custom">Other rate (%)</option></select></div><div id="vCustomWrap" style="display:none"><label for="vCustom">Other rate (%)</label><input type="number" id="vCustom" min="0" max="100" step="0.01" value="20"></div></div></div>
-    <div class="card" id="vOut" style="display:none"><div style="display:grid;gap:.6rem;font-size:1.05rem"><div style="display:flex;justify-content:space-between;gap:1rem;"><span>Amount excl. VAT</span><strong id="v_ht"></strong></div><div style="display:flex;justify-content:space-between;gap:1rem;"><span>VAT</span><strong id="v_vat"></strong></div><div style="display:flex;justify-content:space-between;gap:1rem;border-top:2px solid var(--primary);padding-top:.6rem;font-size:1.25rem"><span>Amount incl. VAT</span><strong id="v_ttc"></strong></div><div id="vWordsRow" style="color:var(--text2);font-size:.9rem"><em>In words (French) :</em> <span id="v_words"></span></div></div><div class="actions" style="margin-top:1rem"><button class="btn" id="vCopy"><span>Copy result</span></button><a class="btn btn-secondary" href="/moroccan-invoice"><span>Create an invoice with VAT</span></a></div></div>
+<h1>VAT, GST &amp; Sales Tax Calculator</h1>
+    <div class="card"><div class="grid-2"><div><label for="vRegion">Country</label><select id="vRegion"><option value="uk">United Kingdom (VAT)</option><option value="au">Australia (GST)</option><option value="us">United States (sales tax)</option><option value="ca">Canada (GST)</option><option value="nz">New Zealand (GST)</option><option value="eu">Other (custom rate)</option></select></div><div><label for="vMode">What do you want to calculate?</label><select id="vMode"><option value="add">Add tax to a net price</option><option value="remove">Remove tax from a gross price</option></select></div><div><label for="vAmount">Amount</label><input type="number" id="vAmount" min="0" step="0.01" inputmode="decimal" placeholder="1000"></div><div><label for="vCur">Currency</label><select id="vCur"><option>GBP</option><option>AUD</option><option>USD</option><option>CAD</option><option>NZD</option><option>EUR</option></select></div><div><label for="vRate" id="vRateLbl">VAT rate (%)</label><select id="vRate"></select></div><div id="vCustomWrap" style="display:none"><label for="vCustom">Rate (%)</label><input type="number" id="vCustom" min="0" max="100" step="0.01" value="7"></div></div></div>
+    <div class="card" id="vOut" style="display:none"><div style="display:grid;gap:.6rem;font-size:1.05rem"><div style="display:flex;justify-content:space-between;gap:1rem;"><span>Net amount (before tax)</span><strong id="v_ht"></strong></div><div style="display:flex;justify-content:space-between;gap:1rem;"><span id="vTaxLbl">VAT</span><strong id="v_vat"></strong></div><div style="display:flex;justify-content:space-between;gap:1rem;border-top:2px solid var(--primary);padding-top:.6rem;font-size:1.25rem"><span>Gross amount (with tax)</span><strong id="v_ttc"></strong></div></div><div class="actions" style="margin-top:1rem"><button class="btn" id="vCopy"><span>Copy result</span></button><a class="btn btn-secondary" href="/invoice"><span>Create an invoice</span></a></div></div>
     <p id="vHint" style="text-align:center;color:var(--text2)">Enter an amount to see the result.</p>
   <script>
     const themeToggle = document.getElementById('themeToggle'), moon = document.getElementById('moon'), sun = document.getElementById('sun');
@@ -189,27 +195,34 @@
       else { document.documentElement.setAttribute('data-theme','dark'); moon.style.display='none'; sun.style.display='block'; localStorage.setItem('theme','dark'); }
     });
     var LANG = "en", COPIED = "Copied ✓";
-    var U = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'], TENS = ['','','vingt','trente','quarante','cinquante','soixante'];
-    function b100(n, t) { if (n < 17) return U[n]; if (n < 20) return 'dix-' + U[n-10]; if (n < 70) { var d = Math.floor(n/10), u = n%10; return TENS[d] + (u===1 ? ' et un' : u ? '-' + U[u] : ''); } if (n < 80) { var v = n-60; return 'soixante' + (v===11 ? ' et onze' : '-' + b100(v)); } var w = n-80; return w===0 ? 'quatre-vingt' + (t?'s':'') : 'quatre-vingt-' + b100(w); }
-    function w3(n, t) { var h = Math.floor(n/100), r = n%100, o = []; if (h) o.push(h===1 ? 'cent' : U[h] + ' cent' + (r===0 && t ? 's' : '')); if (r) o.push(b100(r, t)); return o.join(' '); }
-    function fr(n) { if (n===0) return 'zéro'; var b = Math.floor(n/1e9), m = Math.floor(n%1e9/1e6), k = Math.floor(n%1e6/1e3), r = n%1e3, o = []; if (b) o.push(w3(b,false)+' milliard'+(b>1?'s':'')); if (m) o.push(w3(m,false)+' million'+(m>1?'s':'')); if (k) o.push(k===1 ? 'mille' : w3(k,false)+' mille'); if (r) o.push(w3(r,true)); return o.join(' '); }
-    function words(t, cur) { t = Math.round(t*100)/100; var i = Math.floor(t), c = Math.round((t-i)*100); var N = {MAD:['dirham','dirhams','centime','centimes'],EUR:['euro','euros','centime','centimes'],USD:['dollar','dollars','cent','cents']}[cur]; var s = fr(i) + (i >= 1e6 && i%1e6===0 ? ' de ' : ' ') + (i>1 ? N[1] : N[0]); if (c > 0) s += ' et ' + fr(c) + ' ' + (c>1 ? N[3] : N[2]); return s.charAt(0).toUpperCase() + s.slice(1); }
+    var REG = {uk:{n:'VAT',cur:'GBP',rates:['20','5','0']},au:{n:'GST',cur:'AUD',rates:['10','0']},us:{n:'Sales tax',cur:'USD',rates:[],cust:'7'},ca:{n:'GST',cur:'CAD',rates:['5','0']},nz:{n:'GST',cur:'NZD',rates:['15','0']},eu:{n:'Tax',cur:'EUR',rates:[],cust:'20'}};
     function fmt(x, cur) { return x.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' ' + cur; }
     var last = '';
+    function region(setCur) {
+      var R = REG[document.getElementById('vRegion').value], sel = document.getElementById('vRate');
+      sel.innerHTML = R.rates.map(function (r) { return '<option value="' + r + '">' + r + '</option>'; }).join('') + '<option value="custom">' + (R.rates.length ? 'Other rate (%)' : 'Enter your rate (%)') + '</option>';
+      if (!R.rates.length) { sel.value = 'custom'; document.getElementById('vCustom').value = R.cust; }
+      document.getElementById('vRateLbl').textContent = R.n + ' rate (%)';
+      document.getElementById('vTaxLbl').textContent = R.n;
+      if (setCur) document.getElementById('vCur').value = R.cur;
+      calc();
+    }
     function calc() {
+      var R = REG[document.getElementById('vRegion').value];
       var a = parseFloat(document.getElementById('vAmount').value), cur = document.getElementById('vCur').value;
       var rs = document.getElementById('vRate').value; document.getElementById('vCustomWrap').style.display = rs === 'custom' ? '' : 'none';
       var r = (rs === 'custom' ? parseFloat(document.getElementById('vCustom').value) : parseFloat(rs)) / 100;
       var ok = isFinite(a) && a >= 0 && isFinite(r) && r >= 0;
       document.getElementById('vOut').style.display = ok ? '' : 'none'; document.getElementById('vHint').style.display = ok ? 'none' : '';
       if (!ok) return;
-      var ht, ttc; if (document.getElementById('vMode').value === 'add') { ht = a; ttc = a * (1 + r); } else { ttc = a; ht = a / (1 + r); }
-      var vat = ttc - ht; ht = Math.round(ht*100)/100; ttc = Math.round(ttc*100)/100; vat = Math.round((ttc-ht)*100)/100;
-      document.getElementById('v_ht').textContent = fmt(ht, cur); document.getElementById('v_vat').textContent = fmt(vat, cur); document.getElementById('v_ttc').textContent = fmt(ttc, cur);
-      document.getElementById('v_words').textContent = words(ttc, cur);
-      last = 'HT ' + fmt(ht, cur) + ' | TVA ' + fmt(vat, cur) + ' | TTC ' + fmt(ttc, cur);
+      var net, gross; if (document.getElementById('vMode').value === 'add') { net = a; gross = a * (1 + r); } else { gross = a; net = a / (1 + r); }
+      net = Math.round(net*100)/100; gross = Math.round(gross*100)/100; var tax = Math.round((gross-net)*100)/100;
+      document.getElementById('v_ht').textContent = fmt(net, cur); document.getElementById('v_vat').textContent = fmt(tax, cur); document.getElementById('v_ttc').textContent = fmt(gross, cur);
+      last = 'Net ' + fmt(net, cur) + ' | ' + R.n + ' ' + fmt(tax, cur) + ' | Gross ' + fmt(gross, cur);
     }
     ['vMode','vAmount','vCur','vRate','vCustom'].forEach(function (id) { document.getElementById(id).addEventListener('input', calc); document.getElementById(id).addEventListener('change', calc); });
+    document.getElementById('vRegion').addEventListener('change', function () { region(true); });
+    region(true);
     document.getElementById('vCopy').addEventListener('click', function () { var b = this.querySelector('span'), old = b.textContent; var done = function () { b.textContent = COPIED; setTimeout(function () { b.textContent = old; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(last).then(done, done); else done(); });
   </script>
 
@@ -224,26 +237,25 @@
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
   <section class="card" style="margin-top:1.5rem">
-      <h2 style="font-size:1.3rem;margin-bottom:.75rem">Morocco VAT Calculator</h2>
-      <p style="color:var(--text2);margin-bottom:1rem;line-height:1.7">This calculator converts a price excluding VAT into a price including VAT and back, using the usual Moroccan rates: 20%, 14%, 10% and 7%. It shows the net amount, the VAT amount, the gross amount and, in dirhams, the amount written in words (French). The calculation runs in your browser; nothing is sent.</p>
+      <h2 style="font-size:1.3rem;margin-bottom:.75rem">VAT, GST and sales tax calculator</h2>
+      <p style="color:var(--text2);margin-bottom:1rem;line-height:1.7">This calculator adds tax to a net price or takes it out of a gross price. It has presets for UK VAT, Australian GST, Canadian GST and New Zealand GST, and a custom rate for US sales tax or any other country. It shows the net amount, the tax and the gross amount, and runs in your browser; nothing is sent.</p>
       <h3 style="font-size:1.05rem;margin-bottom:.5rem">How to use it</h3>
-      <ol style="color:var(--text2);line-height:1.8;margin:0 0 1rem 1.25rem;padding:0"><li>Choose the direction: excl. VAT to incl. VAT, or the reverse.</li><li>Enter the amount and pick the VAT rate (or a custom rate).</li><li>Read the net amount, VAT and gross amount instantly, then copy the result.</li></ol>
+      <ol style="color:var(--text2);line-height:1.8;margin:0 0 1rem 1.25rem;padding:0"><li>Pick the country and whether you are adding or removing tax.</li><li>Enter the amount and choose the rate (or type your own).</li><li>Read the net amount, tax and gross amount, then copy the result or start an invoice.</li></ol>
       <h3 style="font-size:1.05rem;margin-bottom:.5rem">The formulas</h3>
-      <p style="color:var(--text2);margin-bottom:1rem;line-height:1.7">To go from excl. VAT to incl. VAT: gross = net × (1 + rate). To remove VAT from a gross price: net = gross ÷ (1 + rate). The VAT amount is the gross minus the net. Note that removing 20% from a gross price is not multiplying by 0.80, it is dividing by 1.20.</p>
+      <p style="color:var(--text2);margin-bottom:1rem;line-height:1.7">To add tax: gross = net × (1 + rate). To remove it: net = gross ÷ (1 + rate). The tax is the gross minus the net. Removing 20% VAT from a gross price is not multiplying by 0.80; it is dividing by 1.20.</p>
+      <h3 style="font-size:1.05rem;margin-bottom:.5rem">Rates at a glance</h3>
+      <ul style="color:var(--text2);line-height:1.8;margin:0 0 1rem 1.25rem;padding:0"><li><strong>United Kingdom:</strong> VAT is 20% standard, 5% reduced and 0% zero-rated.</li><li><strong>Australia:</strong> GST is 10% on most goods and services; some supplies are GST-free.</li><li><strong>United States:</strong> there is no federal sales tax. States, counties and cities set their own rates, so use your local combined rate.</li><li><strong>Canada:</strong> federal GST is 5%; provinces may add their own tax.</li><li><strong>New Zealand:</strong> GST is 15%.</li></ul>
       <h3 style="font-size:1.05rem;margin-bottom:.5rem">Worked examples</h3>
-      <ul style="color:var(--text2);line-height:1.8;margin:0 0 1rem 1.25rem;padding:0"><li>120 MAD incl. VAT at 20%: net = 120 ÷ 1.20 = 100.00 MAD; VAT = 20.00 MAD.</li><li>1,000 MAD excl. VAT at 20%: VAT = 200.00 MAD; gross = 1,200.00 MAD.</li><li>550 MAD excl. VAT at 10%: VAT = 55.00 MAD; gross = 605.00 MAD.</li></ul>
-      <p style="color:var(--text2);margin-bottom:1rem;line-height:1.7">The applicable VAT rate depends on the type of product or service and changes with finance laws. This tool calculates; it does not decide which rate applies to you. Confirm it with your accountant or the tax authority.</p>
+      <ul style="color:var(--text2);line-height:1.8;margin:0 0 1rem 1.25rem;padding:0"><li>£120 including 20% UK VAT: net = 120 ÷ 1.20 = £100.00; VAT = £20.00.</li><li>A$1,000 plus 10% GST: GST = A$100.00; total = A$1,100.00.</li><li>$250 plus 7% sales tax: tax = $17.50; total = $267.50.</li></ul>
+      <p style="color:var(--text2);margin-bottom:1rem;line-height:1.7">Rates, thresholds and exemptions change, and which rate applies depends on what you sell. This tool does the arithmetic; it does not decide which rate applies to you. Confirm it with gov.uk, ato.gov.au, your state tax agency or an accountant.</p>
       <h3 style="font-size:1.05rem;margin-bottom:.5rem">Frequently asked questions</h3>
       <div style="color:var(--text2);line-height:1.7">
-        <p style="margin-bottom:.75rem"><strong style="color:var(--text)">How do I calculate 20% VAT on a net price?</strong><br>Multiply the net price by 0.20 to get the VAT, then add it to the net price (or multiply directly by 1.20).</p>
-        <p style="margin-bottom:.75rem"><strong style="color:var(--text)">How do I get the net price from a gross price?</strong><br>Divide the gross price by 1 plus the rate: by 1.20 for 20%, by 1.10 for 10%.</p>
-        <p style="margin-bottom:.75rem"><strong style="color:var(--text)">What are the VAT rates in Morocco?</strong><br>Commonly applied rates are 20%, 14%, 10% and 7% depending on the product or service. They change with finance laws: check the rate currently in force.</p>
-        <p style="margin-bottom:.75rem"><strong style="color:var(--text)">Does the calculator round cents?</strong><br>Yes, amounts are rounded to two decimals.</p>
+        <p style="margin-bottom:.75rem"><strong style="color:var(--text)">How do I add VAT or GST to a price?</strong><br>Multiply the net price by 1 plus the rate: by 1.20 for 20% UK VAT, by 1.10 for 10% Australian GST. The tax is the difference between the two prices.</p><p style="margin-bottom:.75rem"><strong style="color:var(--text)">How do I remove VAT or GST from a price that already includes it?</strong><br>Divide the gross price by 1 plus the rate, so £120 including 20% VAT is £120 ÷ 1.20 = £100. Subtracting 20% of the gross gives the wrong answer.</p><p style="margin-bottom:.75rem"><strong style="color:var(--text)">What are the VAT and GST rates in the UK and Australia?</strong><br>The UK standard VAT rate is 20%, with a 5% reduced rate and a 0% zero rate for some goods and services. Australian GST is 10% on most goods and services. Rates and exemptions can change, so check gov.uk or ato.gov.au.</p><p style="margin-bottom:.75rem"><strong style="color:var(--text)">Is there a federal sales tax in the US?</strong><br>No. Sales tax in the US is set by states, counties and cities, so the rate depends on where you sell. Enter your local combined rate in the calculator.</p><p style="margin-bottom:.75rem"><strong style="color:var(--text)">Does the calculator round cents?</strong><br>Yes, amounts are rounded to two decimals.</p>
       </div>
     </section>
     <section class="card qb-related" style="margin-top:1.5rem">
       <h2 style="font-size:1.2rem;margin-bottom:.75rem">Related guides and tools</h2>
-      <ul style="color:var(--text2);line-height:1.9;margin:0 0 0 1.25rem;padding:0"><li><a href="/blog/understanding-sales-tax">Understanding Sales Tax: Full Guide</a></li><li><a href="/moroccan-invoice">Moroccan Invoice Generator — ICE, IF, RC &amp; VAT</a></li><li><a href="/margin-calculator">Margin &amp; Selling Price Calculator</a></li></ul>
+      <ul style="color:var(--text2);line-height:1.9;margin:0 0 0 1.25rem;padding:0"><li><a href="/uk-vat-invoice-template">UK VAT Invoice Template</a></li><li><a href="/australian-tax-invoice-template">Australian Tax Invoice Template</a></li><li><a href="/blog/understanding-sales-tax">Understanding Sales Tax: Full Guide</a></li><li><a href="/margin-calculator">Margin &amp; Selling Price Calculator</a></li></ul>
     </section>
 
 
@@ -279,7 +291,6 @@
             <li><a href="/proforma">Proforma</a></li>
             <li><a href="/creditnote">Credit Note</a></li>
             <li><a href="/purchaseorder">Purchase Order</a></li>
-            <li><a href="/moroccan-invoice">Moroccan Invoice</a></li>
             <li><a href="/deliverynote">Delivery Note</a></li>
           </ul>
         </div>

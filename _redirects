@@ -11,6 +11,22 @@
 /ar/blog /ar/blog/ 301
 /fr/blog /fr/blog/ 301
 
+# ===== Removed Morocco-specific pages =====
+/moroccan-invoice /invoice 301
+/ar/moroccan-invoice /ar/invoice 301
+/fr/moroccan-invoice /fr/invoice 301
+/ar/vat-calculator /vat-calculator 301
+/fr/vat-calculator /vat-calculator 301
+/blog/moroccan-invoice-mandatory-mentions /blog/ 301
+/blog/auto-entrepreneur-invoice-morocco /blog/ 301
+/blog/morocco-e-invoicing-2026 /blog/ 301
+/ar/blog/moroccan-invoice-mandatory-mentions /ar/blog/ 301
+/ar/blog/auto-entrepreneur-invoice-morocco /ar/blog/ 301
+/ar/blog/morocco-e-invoicing-2026 /ar/blog/ 301
+/fr/blog/moroccan-invoice-mandatory-mentions /fr/blog/ 301
+/fr/blog/auto-entrepreneur-invoice-morocco /fr/blog/ 301
+/fr/blog/morocco-e-invoicing-2026 /fr/blog/ 301
+
 # ===== Root pages (EN): .html -> clean URL =====
 /about.html /about 301
 /adsettings.html /adsettings 301
