@@ -263,7 +263,7 @@
       blocks: (C.blocks || []).map(function (x) { return [T[x[1]], val(x[0])]; }).filter(function (x) { return x[1]; }),
       cur: val('currency'), items: items, sub: sub, disc: disc, discAmt: discAmt, tax: tax, taxAmt: taxAmt, ship: ship, total: total, paid: paid, balance: total - paid,
       notes: val(C.notes), pay: C.pay ? val('payDetails') : '', tpl: val('tplSelect') || 'classic', color: safeColor(val('accentColor') || '#2563eb'),
-      legal: C.legal ? [[T.ice, val('bizIce')], [T.ifNo, val('bizIf')], [T.rc, val('bizRc')], [T.tp, val('bizTp')]].filter(function (x) { return x[1].trim(); }) : [], pIce: val('clientIce'),
+      legal: (C.legal ? [[T.ice, val('bizIce')], [T.ifNo, val('bizIf')], [T.rc, val('bizRc')], [T.tp, val('bizTp')]].filter(function (x) { return x[1].trim(); }) : []).concat(window.QB_DOC && window.QB_DOC.idEl && val(window.QB_DOC.idEl).trim() ? [[window.QB_DOC.idLabel, val(window.QB_DOC.idEl)]] : []), pIce: val('clientIce'),
       qtySum: items.reduce(function (a, i) { return a + i.q; }, 0),
       logo: safeImg(window.currentLogo), sig: safeImg(sigData)
     };
@@ -275,7 +275,7 @@
           : 'background:#f1f5f9;color:#64748b;padding:.6rem .5rem;border-bottom:2px solid #e2e8f0;text-align:';
     var th = function (t, al) { return '<th style="' + H + al + ';font-size:.72rem;text-transform:uppercase;letter-spacing:' + (RTL ? '0' : '.5px') + '">' + esc(t) + '</th>'; };
     var td = 'padding:.6rem .5rem;border-bottom:1px solid #e2e8f0;font-size:.9rem;';
-    var ttl = T.title[TYPE];
+    var ttl = (window.QB_DOC && window.QB_DOC.title) || T.title[TYPE];
     var title = tpl === 'minimal' ? '<div style="font-size:1.1rem;font-weight:600;letter-spacing:' + (RTL ? '0' : '.35em') + ';color:#111">' + esc(ttl) + '</div>'
       : '<div style="font-size:' + (C.receipt ? '1.5rem' : '2rem') + ';font-weight:700;color:' + (tpl === 'modern' ? '#fff' : a) + '">' + esc(ttl) + '</div>';
     var metaRows = '<div><strong>' + esc(T.noLbl[TYPE]) + ':</strong> ' + esc(d.no) + '</div><div><strong>' + esc(T.date) + ':</strong> ' + esc(d.date) + '</div>' +
@@ -294,7 +294,7 @@
     var line = function (l, v) { return '<div style="display:flex;justify-content:space-between;gap:2rem;font-size:.875rem;color:#475569;margin-bottom:.25rem"><span>' + esc(l) + '</span><span>' + v + '</span></div>'; };
     var totals = C.noPrice ? '<div style="margin-' + START + ':auto;max-width:300px;font-weight:700;font-size:1rem;border-top:2px solid ' + ink + ';padding-top:.5rem;display:flex;justify-content:space-between;gap:2rem"><span>' + esc(T.totalQty) + '</span><span>' + d.qtySum + '</span></div>' : '<div style="margin-' + START + ':auto;max-width:300px">' + line(C.ht ? T.subtotalHT : T.subtotal, money(d.sub, cur)) +
       (d.disc > 0 ? line(T.discount + ' (' + d.disc + '%)', '-' + money(d.discAmt, cur)) : '') +
-      (d.tax > 0 || C.ht ? line((C.ht ? T.taxMA : T.tax) + ' (' + d.tax + '%)', money(d.taxAmt, cur)) : '') +
+      (d.tax > 0 || C.ht ? line((C.ht ? T.taxMA : ((window.QB_DOC && window.QB_DOC.taxLabel) || T.tax)) + ' (' + d.tax + '%)', money(d.taxAmt, cur)) : '') +
       (d.ship > 0 ? line(T.shipping, money(d.ship, cur)) : '') +
       '<div style="display:flex;justify-content:space-between;gap:2rem;font-size:1.2rem;font-weight:700;margin-top:.4rem;padding-top:.5rem;border-top:2px solid ' + ink + ';color:#0f172a"><span>' + esc(C.ht ? T.totalTTC : T[C.totalKey || 'total']) + '</span><span>' + money(d.total, cur) + '</span></div>' +
       (d.paid > 0 ? line(T.paid, '-' + money(d.paid, cur)) + '<div style="display:flex;justify-content:space-between;gap:2rem;font-size:1.05rem;font-weight:700;color:' + ink + '"><span>' + esc(T.balance) + '</span><span>' + money(d.balance, cur) + '</span></div>' : '') + '</div>';
@@ -318,7 +318,7 @@
     var no = val(C.no).trim(); if (no && remembering()) lsSet(K.last, no);
     setTimeout(function () {
       var w = window.open('', '_blank'); if (!w) { alert(T.popup); return; }
-      w.document.write('<html dir="' + (RTL ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8"><title>' + esc(T.title[TYPE] + ' ' + no) + '</title><style>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;padding:2rem;color:#000}table{width:100%;border-collapse:collapse}@page{margin:14mm}</style></head><body>' + $(C.content).innerHTML + '</body></html>');
+      w.document.write('<html dir="' + (RTL ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8"><title>' + esc(((window.QB_DOC && window.QB_DOC.title) || T.title[TYPE]) + ' ' + no) + '</title><style>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;padding:2rem;color:#000}table{width:100%;border-collapse:collapse}@page{margin:14mm}</style></head><body>' + $(C.content).innerHTML + '</body></html>');
       w.document.close(); w.focus(); setTimeout(function () { w.print(); }, 300);
     }, 150);
   }
@@ -354,7 +354,7 @@
     if (!C.noPrice) {
       totals.push([T.subtotal, d.sub, 0]);
       if (d.disc > 0) totals.push([T.discount + ' (' + d.disc + '%)', -d.discAmt, 0]);
-      if (d.tax > 0 || C.ht) totals.push([(C.ht ? T.taxMA : T.tax) + ' (' + d.tax + '%)', d.taxAmt, 0]);
+      if (d.tax > 0 || C.ht) totals.push([(C.ht ? T.taxMA : ((window.QB_DOC && window.QB_DOC.taxLabel) || T.tax)) + ' (' + d.tax + '%)', d.taxAmt, 0]);
       if (d.ship > 0) totals.push([T.shipping, d.ship, 0]);
       totals.push([C.ht ? T.totalTTC : T[C.totalKey || 'total'], d.total, 1]);
       if (d.paid > 0) { totals.push([T.paid, -d.paid, 0]); totals.push([T.balance, d.balance, 1]); }
@@ -365,7 +365,7 @@
     var after = [];
     if (d.pay.trim()) after.push([T.payDetails, d.pay]);
     if (d.notes.trim()) after.push([T[C.notesLbl] || T.notes, d.notes]);
-    return { title: T.title[TYPE], info: info, who: who, hdr: hdr, items: items, totals: totals, after: after, nc: hdr.length };
+    return { title: (window.QB_DOC && window.QB_DOC.title) || T.title[TYPE], info: info, who: who, hdr: hdr, items: items, totals: totals, after: after, nc: hdr.length };
   }
   function makeXlsx(m, d) {
     var col = function (i) { return String.fromCharCode(65 + i); }, r = 0, rows = '';
