@@ -83,7 +83,7 @@
  "offers": {
   "@type": "Offer",
   "price": "0",
-  "priceCurrency": "MAD"
+  "priceCurrency": "USD"
  }
 }
   </script>
@@ -176,7 +176,7 @@
   <main>
 
 <h1>Margin &amp; Selling Price Calculator</h1>
-    <div class="card"><div class="grid-2"><div style="grid-column:1/-1"><label for="mMode">What do you want to calculate?</label><select id="mMode"><option value="price">Selling price from cost and target margin</option><option value="margin">Margin from cost and selling price</option></select></div><div><label for="mCost">Cost price (excl. VAT)</label><input type="number" id="mCost" min="0" step="0.01" inputmode="decimal" placeholder="100"></div><div><label for="mCur">Currency</label><select id="mCur"><option value="MAD">MAD</option><option value="EUR">EUR</option><option value="USD">USD</option></select></div><div id="mPctWrap"><label for="mPct">Target margin (%)</label><input type="number" id="mPct" min="0" step="0.01" inputmode="decimal" placeholder="40"></div><div id="mPriceWrap" style="display:none"><label for="mPrice">Selling price (excl. VAT)</label><input type="number" id="mPrice" min="0" step="0.01" inputmode="decimal" placeholder="150"></div><div id="mBasisWrap" style="grid-column:1/-1"><label for="mBasis">Margin calculated on</label><select id="mBasis"><option value="price">selling price (profit margin)</option><option value="cost">cost (markup)</option></select></div><div><label for="mQty">Quantity</label><input type="number" id="mQty" min="1" step="1" value="1"></div></div></div>
+    <div class="card"><div class="grid-2"><div style="grid-column:1/-1"><label for="mMode">What do you want to calculate?</label><select id="mMode"><option value="price">Selling price from cost and target margin</option><option value="margin">Margin from cost and selling price</option></select></div><div><label for="mCost">Cost price (excl. VAT)</label><input type="number" id="mCost" min="0" step="0.01" inputmode="decimal" placeholder="100"></div><div><label for="mCur">Currency</label><select id="mCur"><option value="USD">USD</option><option value="GBP">GBP</option><option value="AUD">AUD</option><option value="EUR">EUR</option></select></div><div id="mPctWrap"><label for="mPct">Target margin (%)</label><input type="number" id="mPct" min="0" step="0.01" inputmode="decimal" placeholder="40"></div><div id="mPriceWrap" style="display:none"><label for="mPrice">Selling price (excl. VAT)</label><input type="number" id="mPrice" min="0" step="0.01" inputmode="decimal" placeholder="150"></div><div id="mBasisWrap" style="grid-column:1/-1"><label for="mBasis">Margin calculated on</label><select id="mBasis"><option value="price">selling price (profit margin)</option><option value="cost">cost (markup)</option></select></div><div><label for="mQty">Quantity</label><input type="number" id="mQty" min="1" step="1" value="1"></div></div></div>
     <div class="card" id="mOut" style="display:none"><div style="display:grid;gap:.6rem;font-size:1.02rem"><div style="display:flex;justify-content:space-between;gap:1rem;"><span>Selling price excl. VAT</span><strong id="m_rPrice"></strong></div><div style="display:flex;justify-content:space-between;gap:1rem;"><span>Profit per unit</span><strong id="m_rProfit"></strong></div><div style="display:flex;justify-content:space-between;gap:1rem;"><span>Profit margin (profit ÷ price)</span><strong id="m_rMargin"></strong></div><div style="display:flex;justify-content:space-between;gap:1rem;"><span>Markup (profit ÷ cost)</span><strong id="m_rMarkup"></strong></div><div style="display:flex;justify-content:space-between;gap:1rem;"><span>Price multiplier</span><strong id="m_rCoef"></strong></div><div style="display:flex;justify-content:space-between;gap:1rem;border-top:2px solid var(--primary);padding-top:.6rem"><span>Total profit</span><strong id="m_rTotal"></strong></div></div><div class="actions" style="margin-top:1rem"><button class="btn" id="mCopy"><span>Copy result</span></button><a class="btn btn-secondary" href="/invoice"><span>Create an invoice</span></a></div></div>
     <p id="mHint" style="text-align:center;color:var(--text2)">Enter your amounts to see the result.</p>
   <script>
@@ -228,7 +228,7 @@
       <h3 style="font-size:1.05rem;margin-bottom:.5rem">Margin or markup: don’t mix them up</h3>
       <p style="color:var(--text2);margin-bottom:1rem;line-height:1.7">Profit margin = (price − cost) ÷ price. Markup = (price − cost) ÷ cost. For a cost of 100 sold at 150, profit is 50: the margin is 33.3% and the markup 50%. A 50% margin on price requires a price of 200 (multiplier 2), whereas a 50% markup gives 150 (multiplier 1.5). Always say which base you mean.</p>
       <h3 style="font-size:1.05rem;margin-bottom:.5rem">Worked examples</h3>
-      <ul style="color:var(--text2);line-height:1.8;margin:0 0 1rem 1.25rem;padding:0"><li>Cost 100 MAD, target 40% margin on price: price = 100 ÷ (1 − 0.40) = 166.67 MAD; profit = 66.67 MAD.</li><li>Cost 100 MAD, 40% markup: price = 140 MAD; profit = 40 MAD; margin = 28.6%.</li><li>Cost 80 MAD, price 120 MAD: profit = 40 MAD; margin = 33.3%; markup = 50%; multiplier = 1.5.</li></ul>
+      <ul style="color:var(--text2);line-height:1.8;margin:0 0 1rem 1.25rem;padding:0"><li>Cost 100 USD, target 40% margin on price: price = 100 ÷ (1 − 0.40) = 166.67 USD; profit = 66.67 USD.</li><li>Cost 100 USD, 40% markup: price = 140 USD; profit = 40 USD; margin = 28.6%.</li><li>Cost 80 USD, price 120 USD: profit = 40 USD; margin = 33.3%; markup = 50%; multiplier = 1.5.</li></ul>
       <p style="color:var(--text2);margin-bottom:1rem;line-height:1.7">This calculator works excluding VAT. Subtract your other costs (shipping, packaging, commissions, overheads) to get true profitability, then add VAT with our VAT calculator.</p>
       <h3 style="font-size:1.05rem;margin-bottom:.5rem">Frequently asked questions</h3>
       <div style="color:var(--text2);line-height:1.7">
@@ -240,7 +240,7 @@
     </section>
     <section class="card qb-related" style="margin-top:1.5rem">
       <h2 style="font-size:1.2rem;margin-bottom:.75rem">Related guides and tools</h2>
-      <ul style="color:var(--text2);line-height:1.9;margin:0 0 0 1.25rem;padding:0"><li><a href="/blog/how-to-price-freelance-services">How to Price Freelance Services</a></li><li><a href="/vat-calculator">Morocco VAT Calculator</a></li><li><a href="/estimate">Estimate / Quotation Generator</a></li></ul>
+      <ul style="color:var(--text2);line-height:1.9;margin:0 0 0 1.25rem;padding:0"><li><a href="/blog/how-to-price-freelance-services">How to Price Freelance Services</a></li><li><a href="/vat-calculator">VAT, GST &amp; Sales Tax Calculator</a></li><li><a href="/estimate">Estimate / Quotation Generator</a></li></ul>
     </section>
 
 
