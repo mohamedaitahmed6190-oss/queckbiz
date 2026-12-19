@@ -6,7 +6,7 @@
   var SCRIPT = document.currentScript;
   var TYPE = (SCRIPT && SCRIPT.getAttribute('data-doc')) || 'invoice';
   var LANG = (document.documentElement.lang || 'en').slice(0, 2);
-  if (!/^(en|fr|ar)$/.test(LANG)) LANG = 'en';
+  LANG = 'en';
   var RTL = LANG === 'ar';
   var $ = function (id) { return document.getElementById(id); };
 
@@ -31,7 +31,7 @@
       desc: 'Description', item: 'Item', sku: 'SKU', qty: 'Qty', price: 'Price', amount: 'Amount',
       subtotal: 'Subtotal', discount: 'Discount', tax: 'Tax', shipping: 'Shipping / fees', total: 'Total', creditTotal: 'Credit total', paid: 'Paid', balance: 'Balance due',
       payDetails: 'Payment details', notes: 'Notes', terms: 'Terms & conditions', thanks: '', signature: 'Authorized signature',
-      ice: 'ICE', ifNo: 'Tax ID (IF)', rc: 'Trade register (RC)', tp: 'Business tax (Patente)', clientIce: 'Client ICE', subtotalHT: 'Total excl. VAT', taxMA: 'VAT', totalTTC: 'Total incl. VAT', payTerms: 'Payment terms', words: 'This invoice is closed at the amount of:',
+      ice: 'Tax ID', ifNo: 'Tax ID (IF)', rc: 'Trade register (RC)', tp: 'Business tax (Patente)', clientIce: 'Client tax ID', subtotalHT: 'Total excl. VAT', taxMA: 'VAT', totalTTC: 'Total incl. VAT', payTerms: 'Payment terms', words: 'This invoice is closed at the amount of:',
       seller: 'Sender', deliverTo: 'Deliver to', orderRef: 'Order ref.', transport: 'Carrier / vehicle', totalQty: 'Total quantity', deliveredBy: 'Delivered by (stamp & signature)', receivedBy: 'Received by (name, date, stamp & signature)', goodCond: 'Goods received in good condition',
       bizDef: 'Your Business', partyDef: 'Client Name', guest: 'Guest', itemDef: 'Item', powered: 'Powered by QueckBiz',
       cardTitle: 'Style, payment & saved details', template: 'Template', tplClassic: 'Classic', tplModern: 'Modern (colour header)', tplMinimal: 'Minimal (black & white)', accent: 'Accent colour',
@@ -40,42 +40,6 @@
       sigUi: 'Signature (optional): draw with finger/mouse or upload an image', clear: 'Clear', upSig: 'Upload signature', sigBig: 'Signature image must be smaller than 1MB.',
       remember: 'Remember my business details, signature and contacts on this device only', forget: 'Forget saved data', confirmForget: 'Delete the saved business details, signature and contacts from this device?',
       popup: 'Allow pop-ups to print or save as PDF.', storeFail: 'Could not save on this device (storage is blocked or full).'
-    },
-    fr: {
-      title: { moroccan: 'FACTURE', deliverynote: 'BON DE LIVRAISON', invoice: 'FACTURE', estimate: 'DEVIS', proforma: 'FACTURE PROFORMA', creditnote: 'NOTE DE CRÉDIT', purchaseorder: 'BON DE COMMANDE', receipt: 'REÇU' },
-      noLbl: { moroccan: 'N° de facture', deliverynote: 'N° de bon de livraison', invoice: 'N° de facture', estimate: 'N° de devis', proforma: 'N° de proforma', creditnote: 'N° de note de crédit', purchaseorder: 'N° de commande', receipt: 'N° de reçu' },
-      date: 'Date', due: 'Échéance', valid: 'Valable jusqu\'au', expiry: 'Expire le', delivery: 'Livraison', origInv: 'Facture d\'origine', paymentMethod: 'Paiement', reason: 'Motif',
-      from: 'De', billTo: 'Facturer à', preparedFor: 'Destinataire', creditTo: 'Crédité à', buyer: 'Acheteur', vendor: 'Fournisseur', customer: 'Client',
-      desc: 'Description', item: 'Article', sku: 'Réf.', qty: 'Qté', price: 'Prix', amount: 'Montant',
-      subtotal: 'Sous-total', discount: 'Remise', tax: 'Taxe', shipping: 'Livraison / frais', total: 'Total', creditTotal: 'Total de l\'avoir', paid: 'Payé', balance: 'Reste à payer',
-      payDetails: 'Coordonnées de paiement', notes: 'Notes', terms: 'Conditions générales', thanks: '', signature: 'Signature autorisée',
-      ice: 'ICE', ifNo: 'IF', rc: 'RC', tp: 'Patente', clientIce: 'ICE du client', subtotalHT: 'Total HT', taxMA: 'TVA', totalTTC: 'Total TTC', payTerms: 'Conditions de règlement', words: 'Arrêtée la présente facture à la somme de :',
-      seller: 'Expéditeur', deliverTo: 'Livré à', orderRef: 'Réf. commande', transport: 'Transporteur / véhicule', totalQty: 'Quantité totale', deliveredBy: 'Livré par (cachet et signature)', receivedBy: 'Reçu par (nom, date, cachet et signature)', goodCond: 'Marchandise reçue en bon état',
-      bizDef: 'Votre entreprise', partyDef: 'Nom du client', guest: 'Client', itemDef: 'Article', powered: 'Propulsé par QueckBiz',
-      cardTitle: 'Style, paiement et données enregistrées', template: 'Modèle', tplClassic: 'Classique', tplModern: 'Moderne (en-tête coloré)', tplMinimal: 'Minimal (noir et blanc)', accent: 'Couleur d\'accent',
-      shipUi: 'Livraison / frais supplémentaires (hors taxe)', paidUi: 'Montant déjà payé (acompte)', payUi: 'Coordonnées de paiement (banque, IBAN/RIB, PayPal…)', payPh: 'Banque : ...\nIBAN / RIB : ...\nPayPal : ...',
-      clients: 'Clients enregistrés', suppliers: 'Fournisseurs enregistrés', saveClient: '+ Enregistrer ce client', saveSupplier: '+ Enregistrer ce fournisseur', delSel: 'Supprimer la sélection', needName: 'Saisissez d\'abord le nom.',
-      sigUi: 'Signature (facultatif) : dessinez au doigt ou à la souris, ou importez une image', clear: 'Effacer', upSig: 'Importer une signature', sigBig: 'L\'image de la signature doit faire moins de 1 Mo.',
-      remember: 'Mémoriser mes informations, ma signature et mes contacts sur cet appareil uniquement', forget: 'Effacer les données enregistrées', confirmForget: 'Supprimer de cet appareil les informations, la signature et les contacts enregistrés ?',
-      popup: 'Autorisez les pop-ups pour imprimer ou enregistrer en PDF.', storeFail: 'Enregistrement impossible sur cet appareil (stockage bloqué ou plein).'
-    },
-    ar: {
-      title: { moroccan: 'فاتورة', deliverynote: 'سند التسليم', invoice: 'فاتورة', estimate: 'عرض سعر', proforma: 'فاتورة أولية', creditnote: 'إشعار دائن', purchaseorder: 'أمر شراء', receipt: 'إيصال' },
-      noLbl: { moroccan: 'رقم الفاتورة', deliverynote: 'رقم سند التسليم', invoice: 'رقم الفاتورة', estimate: 'رقم العرض', proforma: 'رقم الفاتورة الأولية', creditnote: 'رقم الإشعار', purchaseorder: 'رقم الأمر', receipt: 'رقم الإيصال' },
-      date: 'التاريخ', due: 'الاستحقاق', valid: 'صالح حتى', expiry: 'ينتهي في', delivery: 'التسليم', origInv: 'الفاتورة الأصلية', paymentMethod: 'طريقة الدفع', reason: 'السبب',
-      from: 'من', billTo: 'إلى', preparedFor: 'إلى', creditTo: 'إلى', buyer: 'المشتري', vendor: 'المورد', customer: 'العميل',
-      desc: 'الوصف', item: 'الصنف', sku: 'الرمز', qty: 'الكمية', price: 'السعر', amount: 'المبلغ',
-      subtotal: 'المجموع الفرعي', discount: 'خصم', tax: 'ضريبة', shipping: 'الشحن / رسوم', total: 'الإجمالي', creditTotal: 'إجمالي الإشعار', paid: 'المدفوع', balance: 'المتبقي',
-      payDetails: 'تفاصيل الدفع', notes: 'ملاحظات', terms: 'الشروط والأحكام', thanks: '', signature: 'التوقيع المعتمد',
-      ice: 'ICE', ifNo: 'التعريف الجبائي', rc: 'السجل التجاري', tp: 'الضريبة المهنية', clientIce: 'ICE العميل', subtotalHT: 'المجموع دون احتساب الضريبة', taxMA: 'الضريبة على القيمة المضافة', totalTTC: 'المجموع مع احتساب الضريبة', payTerms: 'شروط الأداء', words: '',
-      seller: 'المرسل', deliverTo: 'يُسلَّم إلى', orderRef: 'مرجع الطلب', transport: 'الناقل / المركبة', totalQty: 'مجموع الكميات', deliveredBy: 'المسلِّم (الختم والتوقيع)', receivedBy: 'المستلِم (الاسم، التاريخ، الختم والتوقيع)', goodCond: 'تم استلام البضاعة في حالة جيدة',
-      bizDef: 'شركتك', partyDef: 'اسم العميل', guest: 'زبون', itemDef: 'صنف', powered: 'بواسطة QueckBiz',
-      cardTitle: 'الأسلوب والدفع والبيانات المحفوظة', template: 'القالب', tplClassic: 'كلاسيكي', tplModern: 'عصري (ترويسة ملونة)', tplMinimal: 'بسيط (أبيض وأسود)', accent: 'اللون الرئيسي',
-      shipUi: 'الشحن / رسوم إضافية (بدون ضريبة)', paidUi: 'المبلغ المدفوع مسبقاً (عربون)', payUi: 'تفاصيل الدفع (البنك، IBAN/RIB، PayPal…)', payPh: 'البنك: ...\nIBAN / RIB: ...\nPayPal: ...',
-      clients: 'العملاء المحفوظون', suppliers: 'الموردون المحفوظون', saveClient: '+ حفظ هذا العميل', saveSupplier: '+ حفظ هذا المورد', delSel: 'حذف المحدد', needName: 'أدخل الاسم أولاً.',
-      sigUi: 'التوقيع (اختياري): ارسم بإصبعك أو بالفأرة، أو ارفع صورة', clear: 'مسح', upSig: 'رفع توقيع', sigBig: 'يجب أن يكون حجم صورة التوقيع أقل من 1 ميغابايت.',
-      remember: 'تذكّر بيانات نشاطي وتوقيعي وجهات الاتصال على هذا الجهاز فقط', forget: 'مسح البيانات المحفوظة', confirmForget: 'حذف بيانات النشاط والتوقيع وجهات الاتصال المحفوظة من هذا الجهاز؟',
-      popup: 'اسمح بالنوافذ المنبثقة للطباعة أو الحفظ كـ PDF.', storeFail: 'تعذّر الحفظ على هذا الجهاز (التخزين محظور أو ممتلئ).'
     }
   }[LANG];
 
@@ -263,7 +227,7 @@
       blocks: (C.blocks || []).map(function (x) { return [T[x[1]], val(x[0])]; }).filter(function (x) { return x[1]; }),
       cur: val('currency'), items: items, sub: sub, disc: disc, discAmt: discAmt, tax: tax, taxAmt: taxAmt, ship: ship, total: total, paid: paid, balance: total - paid,
       notes: val(C.notes), pay: C.pay ? val('payDetails') : '', tpl: val('tplSelect') || 'classic', color: safeColor(val('accentColor') || '#2563eb'),
-      legal: C.legal ? [[T.ice, val('bizIce')], [T.ifNo, val('bizIf')], [T.rc, val('bizRc')], [T.tp, val('bizTp')]].filter(function (x) { return x[1].trim(); }) : [], pIce: val('clientIce'),
+      legal: (C.legal ? [[T.ice, val('bizIce')], [T.ifNo, val('bizIf')], [T.rc, val('bizRc')], [T.tp, val('bizTp')]].filter(function (x) { return x[1].trim(); }) : []).concat(window.QB_DOC && window.QB_DOC.idEl && val(window.QB_DOC.idEl).trim() ? [[window.QB_DOC.idLabel, val(window.QB_DOC.idEl)]] : []), pIce: val('clientIce'),
       qtySum: items.reduce(function (a, i) { return a + i.q; }, 0),
       logo: safeImg(window.currentLogo), sig: safeImg(sigData)
     };
@@ -275,7 +239,7 @@
           : 'background:#f1f5f9;color:#64748b;padding:.6rem .5rem;border-bottom:2px solid #e2e8f0;text-align:';
     var th = function (t, al) { return '<th style="' + H + al + ';font-size:.72rem;text-transform:uppercase;letter-spacing:' + (RTL ? '0' : '.5px') + '">' + esc(t) + '</th>'; };
     var td = 'padding:.6rem .5rem;border-bottom:1px solid #e2e8f0;font-size:.9rem;';
-    var ttl = T.title[TYPE];
+    var ttl = (window.QB_DOC && window.QB_DOC.title) || T.title[TYPE];
     var title = tpl === 'minimal' ? '<div style="font-size:1.1rem;font-weight:600;letter-spacing:' + (RTL ? '0' : '.35em') + ';color:#111">' + esc(ttl) + '</div>'
       : '<div style="font-size:' + (C.receipt ? '1.5rem' : '2rem') + ';font-weight:700;color:' + (tpl === 'modern' ? '#fff' : a) + '">' + esc(ttl) + '</div>';
     var metaRows = '<div><strong>' + esc(T.noLbl[TYPE]) + ':</strong> ' + esc(d.no) + '</div><div><strong>' + esc(T.date) + ':</strong> ' + esc(d.date) + '</div>' +
@@ -294,7 +258,7 @@
     var line = function (l, v) { return '<div style="display:flex;justify-content:space-between;gap:2rem;font-size:.875rem;color:#475569;margin-bottom:.25rem"><span>' + esc(l) + '</span><span>' + v + '</span></div>'; };
     var totals = C.noPrice ? '<div style="margin-' + START + ':auto;max-width:300px;font-weight:700;font-size:1rem;border-top:2px solid ' + ink + ';padding-top:.5rem;display:flex;justify-content:space-between;gap:2rem"><span>' + esc(T.totalQty) + '</span><span>' + d.qtySum + '</span></div>' : '<div style="margin-' + START + ':auto;max-width:300px">' + line(C.ht ? T.subtotalHT : T.subtotal, money(d.sub, cur)) +
       (d.disc > 0 ? line(T.discount + ' (' + d.disc + '%)', '-' + money(d.discAmt, cur)) : '') +
-      (d.tax > 0 || C.ht ? line((C.ht ? T.taxMA : T.tax) + ' (' + d.tax + '%)', money(d.taxAmt, cur)) : '') +
+      (d.tax > 0 || C.ht ? line((C.ht ? T.taxMA : ((window.QB_DOC && window.QB_DOC.taxLabel) || T.tax)) + ' (' + d.tax + '%)', money(d.taxAmt, cur)) : '') +
       (d.ship > 0 ? line(T.shipping, money(d.ship, cur)) : '') +
       '<div style="display:flex;justify-content:space-between;gap:2rem;font-size:1.2rem;font-weight:700;margin-top:.4rem;padding-top:.5rem;border-top:2px solid ' + ink + ';color:#0f172a"><span>' + esc(C.ht ? T.totalTTC : T[C.totalKey || 'total']) + '</span><span>' + money(d.total, cur) + '</span></div>' +
       (d.paid > 0 ? line(T.paid, '-' + money(d.paid, cur)) + '<div style="display:flex;justify-content:space-between;gap:2rem;font-size:1.05rem;font-weight:700;color:' + ink + '"><span>' + esc(T.balance) + '</span><span>' + money(d.balance, cur) + '</span></div>' : '') + '</div>';
@@ -318,7 +282,7 @@
     var no = val(C.no).trim(); if (no && remembering()) lsSet(K.last, no);
     setTimeout(function () {
       var w = window.open('', '_blank'); if (!w) { alert(T.popup); return; }
-      w.document.write('<html dir="' + (RTL ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8"><title>' + esc(T.title[TYPE] + ' ' + no) + '</title><style>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;padding:2rem;color:#000}table{width:100%;border-collapse:collapse}@page{margin:14mm}</style></head><body>' + $(C.content).innerHTML + '</body></html>');
+      w.document.write('<html dir="' + (RTL ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8"><title>' + esc(((window.QB_DOC && window.QB_DOC.title) || T.title[TYPE]) + ' ' + no) + '</title><style>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;padding:2rem;color:#000}table{width:100%;border-collapse:collapse}@page{margin:14mm}</style></head><body>' + $(C.content).innerHTML + '</body></html>');
       w.document.close(); w.focus(); setTimeout(function () { w.print(); }, 300);
     }, 150);
   }
@@ -354,7 +318,7 @@
     if (!C.noPrice) {
       totals.push([T.subtotal, d.sub, 0]);
       if (d.disc > 0) totals.push([T.discount + ' (' + d.disc + '%)', -d.discAmt, 0]);
-      if (d.tax > 0 || C.ht) totals.push([(C.ht ? T.taxMA : T.tax) + ' (' + d.tax + '%)', d.taxAmt, 0]);
+      if (d.tax > 0 || C.ht) totals.push([(C.ht ? T.taxMA : ((window.QB_DOC && window.QB_DOC.taxLabel) || T.tax)) + ' (' + d.tax + '%)', d.taxAmt, 0]);
       if (d.ship > 0) totals.push([T.shipping, d.ship, 0]);
       totals.push([C.ht ? T.totalTTC : T[C.totalKey || 'total'], d.total, 1]);
       if (d.paid > 0) { totals.push([T.paid, -d.paid, 0]); totals.push([T.balance, d.balance, 1]); }
@@ -365,7 +329,7 @@
     var after = [];
     if (d.pay.trim()) after.push([T.payDetails, d.pay]);
     if (d.notes.trim()) after.push([T[C.notesLbl] || T.notes, d.notes]);
-    return { title: T.title[TYPE], info: info, who: who, hdr: hdr, items: items, totals: totals, after: after, nc: hdr.length };
+    return { title: (window.QB_DOC && window.QB_DOC.title) || T.title[TYPE], info: info, who: who, hdr: hdr, items: items, totals: totals, after: after, nc: hdr.length };
   }
   function makeXlsx(m, d) {
     var col = function (i) { return String.fromCharCode(65 + i); }, r = 0, rows = '';

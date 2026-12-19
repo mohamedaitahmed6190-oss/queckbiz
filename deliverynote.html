@@ -9,8 +9,6 @@
   <meta name="description" content="Create a professional delivery note: references, quantities, stamp and signatures for the carrier and the receiver. Free, no sign-up, print-ready PDF.">
   <link rel="canonical" href="https://queckbiz.com/deliverynote">
   <link rel="alternate" hreflang="en" href="https://queckbiz.com/deliverynote">
-  <link rel="alternate" hreflang="ar" href="https://queckbiz.com/ar/deliverynote">
-  <link rel="alternate" hreflang="fr" href="https://queckbiz.com/fr/deliverynote">
   <link rel="alternate" hreflang="x-default" href="https://queckbiz.com/deliverynote">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -165,7 +163,7 @@
       </a>
       <nav class="h-nav"><a href="/blog/">Blog</a></nav>
       <div class="h-actions">
-        <details class="lang-select-wrap"><summary class="lang-switch" title="Choose language">EN</summary><div class="lang-menu"><a href="/deliverynote" class="active">English</a><a href="/ar/deliverynote">العربية</a><a href="/fr/deliverynote">Français</a></div></details>
+        
         <a href="/" class="back-btn"><span>← Home</span></a><button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
           <svg id="moon" width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           <svg id="sun" width="18" height="18" style="display:none" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -179,12 +177,9 @@
     <div class="card">
       <div class="grid-2">
         <div><label for="bizName">Sender (your business)</label><input type="text" id="bizName"></div><div><label>Business Logo (optional)</label><div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap"><input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none" onchange="handleLogoUpload(event)"><button type="button" class="btn btn-secondary" onclick="document.getElementById('logoInput').click()"><span>📁 Upload Logo</span></button><img id="logoPreviewImg" alt="Logo" style="display:none;max-height:56px;max-width:160px;border-radius:6px;border:1px solid var(--border);object-fit:contain;background:#fff;padding:2px"><button type="button" class="btn btn-danger" id="logoRemoveBtn" style="display:none" onclick="removeLogo()">✕</button></div><small style="color:var(--text2);font-size:.75rem;display:block;margin-top:.35rem">PNG, JPG, SVG or WebP, max 1MB. Saved only in your browser and reused automatically across all QueckBiz tools.</small></div>
-        <div><label for="bizContact">Email / phone</label><input type="text" id="bizContact" placeholder="contact@example.ma"></div>
+        <div><label for="bizContact">Email / phone</label><input type="text" id="bizContact" placeholder="contact@example.com"></div>
         <div><label for="bizAddress">Address</label><textarea id="bizAddress"></textarea></div>
-        <div><label for="bizIce">ICE</label><input type="text" id="bizIce" inputmode="numeric" placeholder="001234567000089"></div>
-        <div><label for="bizIf">Tax ID (IF)</label><input type="text" id="bizIf"></div>
-        <div><label for="bizRc">Trade register (RC)</label><input type="text" id="bizRc"></div>
-        <div><label for="bizTp">Patente</label><input type="text" id="bizTp"></div>
+        <div><label for="bizIce">Business / tax ID (optional)</label><input type="text" id="bizIce"></div>
         <div><label for="clientName">Recipient</label><input type="text" id="clientName"></div>
         <div><label for="clientAddress">Delivery address</label><textarea id="clientAddress"></textarea></div>
         <div><label for="dnNumber">Delivery note #</label><input type="text" id="dnNumber" placeholder="BL-001"></div>
@@ -275,9 +270,9 @@
   </div>
   <section class="card" style="margin-top:1.5rem">
       <h2 style="font-size:1.3rem;margin-bottom:.75rem">Delivery Note Generator</h2>
-      <p style="color:var(--text2);margin-bottom:1rem;line-height:1.7">A delivery note travels with the goods and proves what was delivered, in what quantity and to whom. This tool builds a clean one in minutes: your details (with ICE if needed), the customer’s, a list of items with references and quantities, and two signature boxes — carrier and receiver — to confirm reception. No sign-up; your data stays in your browser.</p>
+      <p style="color:var(--text2);margin-bottom:1rem;line-height:1.7">A delivery note travels with the goods and proves what was delivered, in what quantity and to whom. This tool builds a clean one in minutes: your details (with your tax ID if needed), the customer’s, a list of items with references and quantities, and two signature boxes — carrier and receiver — to confirm reception. No sign-up; your data stays in your browser.</p>
       <h3 style="font-size:1.05rem;margin-bottom:.5rem">How to use it</h3>
-      <ol style="color:var(--text2);line-height:1.8;margin:0 0 1rem 1.25rem;padding:0"><li>Enter the sender (your business) and, if you wish, your ICE, tax ID, trade register and patente.</li><li>Add the recipient and delivery address, the order reference and the carrier.</li><li>List each item with its reference and the quantity actually delivered.</li><li>Add remarks (reservations, missing parcels, return conditions) if needed.</li><li>Click Preview then Print / PDF: print several copies so the receiver can sign.</li></ol>
+      <ol style="color:var(--text2);line-height:1.8;margin:0 0 1rem 1.25rem;padding:0"><li>Enter the sender (your business) and, if you wish, your business or tax ID.</li><li>Add the recipient and delivery address, the order reference and the carrier.</li><li>List each item with its reference and the quantity actually delivered.</li><li>Add remarks (reservations, missing parcels, return conditions) if needed.</li><li>Click Preview then Print / PDF: print several copies so the receiver can sign.</li></ol>
       <h3 style="font-size:1.05rem;margin-bottom:.5rem">What is a delivery note for, and what should it contain?</h3>
       <p style="color:var(--text2);margin-bottom:1rem;line-height:1.7">A delivery note is not an invoice: it asks for no payment, it certifies delivery. In practice it contains:</p>
       <ul style="color:var(--text2);line-height:1.8;margin:0 0 1rem 1.25rem;padding:0"><li>a delivery note number and the delivery date;</li><li>the sender and recipient identities, with the delivery address;</li><li>the reference of the original order or quote;</li><li>the description, reference and quantity of every delivered item (prices are optional);</li><li>the carrier’s signature and stamp, then the receiver’s signature, name and date, with any reservations.</li></ul>
@@ -299,7 +294,7 @@
     </section>
     <section class="card qb-related" style="margin-top:1.5rem">
       <h2 style="font-size:1.2rem;margin-bottom:.75rem">Related guides and tools</h2>
-      <ul style="color:var(--text2);line-height:1.9;margin:0 0 0 1.25rem;padding:0"><li><a href="/blog/purchase-order-guide">Purchase Order Guide (PO)</a></li><li><a href="/moroccan-invoice">Moroccan Invoice Generator — ICE, IF, RC &amp; VAT</a></li><li><a href="/purchaseorder">Purchase Order Generator</a></li></ul>
+      <ul style="color:var(--text2);line-height:1.9;margin:0 0 0 1.25rem;padding:0"><li><a href="/blog/purchase-order-guide">Purchase Order Guide (PO)</a></li><li><a href="/purchaseorder">Purchase Order Generator</a></li></ul>
     </section>
 
 
@@ -335,7 +330,6 @@
             <li><a href="/proforma">Proforma</a></li>
             <li><a href="/creditnote">Credit Note</a></li>
             <li><a href="/purchaseorder">Purchase Order</a></li>
-            <li><a href="/moroccan-invoice">Moroccan Invoice</a></li>
             <li><a href="/deliverynote">Delivery Note</a></li>
             <li><a href="/vat-calculator">VAT Calculator</a></li>
             <li><a href="/margin-calculator">Margin Calculator</a></li>
@@ -402,7 +396,7 @@
       }
     })();
   </script>
-<script src="/doc-pro.js?v=9" data-doc="deliverynote"></script>
+<script src="/doc-pro.js?v=11" data-doc="deliverynote"></script>
 <script src="/currencies.js?v=1"></script>
 </body>
 </html>

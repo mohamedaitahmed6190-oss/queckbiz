@@ -168,7 +168,7 @@
   for (var i = 0; i < CURRENCIES.length; i++) MAP[CURRENCIES[i][0]] = CURRENCIES[i];
 
   var isAr = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
-  var POPULAR = ['USD', 'EUR', 'MAD', 'AED', 'SAR', 'EGP', 'GBP', 'QAR', 'KWD', 'DZD', 'TND', 'CAD'];
+  var POPULAR = ['USD', 'GBP', 'AUD', 'CAD', 'EUR', 'NZD', 'SGD', 'CHF', 'JPY', 'INR', 'ZAR', 'MXN'];
 
   function optionLabel(c) {
     var name = isAr ? c[3] : c[2];
