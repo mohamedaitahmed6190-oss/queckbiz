@@ -6,7 +6,7 @@
   var SCRIPT = document.currentScript;
   var TYPE = (SCRIPT && SCRIPT.getAttribute('data-doc')) || 'invoice';
   var LANG = (document.documentElement.lang || 'en').slice(0, 2);
-  if (!/^(en|fr|ar)$/.test(LANG)) LANG = 'en';
+  LANG = 'en';
   var RTL = LANG === 'ar';
   var $ = function (id) { return document.getElementById(id); };
 
@@ -31,7 +31,7 @@
       desc: 'Description', item: 'Item', sku: 'SKU', qty: 'Qty', price: 'Price', amount: 'Amount',
       subtotal: 'Subtotal', discount: 'Discount', tax: 'Tax', shipping: 'Shipping / fees', total: 'Total', creditTotal: 'Credit total', paid: 'Paid', balance: 'Balance due',
       payDetails: 'Payment details', notes: 'Notes', terms: 'Terms & conditions', thanks: '', signature: 'Authorized signature',
-      ice: 'ICE', ifNo: 'Tax ID (IF)', rc: 'Trade register (RC)', tp: 'Business tax (Patente)', clientIce: 'Client ICE', subtotalHT: 'Total excl. VAT', taxMA: 'VAT', totalTTC: 'Total incl. VAT', payTerms: 'Payment terms', words: 'This invoice is closed at the amount of:',
+      ice: 'Tax ID', ifNo: 'Tax ID (IF)', rc: 'Trade register (RC)', tp: 'Business tax (Patente)', clientIce: 'Client tax ID', subtotalHT: 'Total excl. VAT', taxMA: 'VAT', totalTTC: 'Total incl. VAT', payTerms: 'Payment terms', words: 'This invoice is closed at the amount of:',
       seller: 'Sender', deliverTo: 'Deliver to', orderRef: 'Order ref.', transport: 'Carrier / vehicle', totalQty: 'Total quantity', deliveredBy: 'Delivered by (stamp & signature)', receivedBy: 'Received by (name, date, stamp & signature)', goodCond: 'Goods received in good condition',
       bizDef: 'Your Business', partyDef: 'Client Name', guest: 'Guest', itemDef: 'Item', powered: 'Powered by QueckBiz',
       cardTitle: 'Style, payment & saved details', template: 'Template', tplClassic: 'Classic', tplModern: 'Modern (colour header)', tplMinimal: 'Minimal (black & white)', accent: 'Accent colour',
@@ -40,42 +40,6 @@
       sigUi: 'Signature (optional): draw with finger/mouse or upload an image', clear: 'Clear', upSig: 'Upload signature', sigBig: 'Signature image must be smaller than 1MB.',
       remember: 'Remember my business details, signature and contacts on this device only', forget: 'Forget saved data', confirmForget: 'Delete the saved business details, signature and contacts from this device?',
       popup: 'Allow pop-ups to print or save as PDF.', storeFail: 'Could not save on this device (storage is blocked or full).'
-    },
-    fr: {
-      title: { moroccan: 'FACTURE', deliverynote: 'BON DE LIVRAISON', invoice: 'FACTURE', estimate: 'DEVIS', proforma: 'FACTURE PROFORMA', creditnote: 'NOTE DE CRÉDIT', purchaseorder: 'BON DE COMMANDE', receipt: 'REÇU' },
-      noLbl: { moroccan: 'N° de facture', deliverynote: 'N° de bon de livraison', invoice: 'N° de facture', estimate: 'N° de devis', proforma: 'N° de proforma', creditnote: 'N° de note de crédit', purchaseorder: 'N° de commande', receipt: 'N° de reçu' },
-      date: 'Date', due: 'Échéance', valid: 'Valable jusqu\'au', expiry: 'Expire le', delivery: 'Livraison', origInv: 'Facture d\'origine', paymentMethod: 'Paiement', reason: 'Motif',
-      from: 'De', billTo: 'Facturer à', preparedFor: 'Destinataire', creditTo: 'Crédité à', buyer: 'Acheteur', vendor: 'Fournisseur', customer: 'Client',
-      desc: 'Description', item: 'Article', sku: 'Réf.', qty: 'Qté', price: 'Prix', amount: 'Montant',
-      subtotal: 'Sous-total', discount: 'Remise', tax: 'Taxe', shipping: 'Livraison / frais', total: 'Total', creditTotal: 'Total de l\'avoir', paid: 'Payé', balance: 'Reste à payer',
-      payDetails: 'Coordonnées de paiement', notes: 'Notes', terms: 'Conditions générales', thanks: '', signature: 'Signature autorisée',
-      ice: 'ICE', ifNo: 'IF', rc: 'RC', tp: 'Patente', clientIce: 'ICE du client', subtotalHT: 'Total HT', taxMA: 'TVA', totalTTC: 'Total TTC', payTerms: 'Conditions de règlement', words: 'Arrêtée la présente facture à la somme de :',
-      seller: 'Expéditeur', deliverTo: 'Livré à', orderRef: 'Réf. commande', transport: 'Transporteur / véhicule', totalQty: 'Quantité totale', deliveredBy: 'Livré par (cachet et signature)', receivedBy: 'Reçu par (nom, date, cachet et signature)', goodCond: 'Marchandise reçue en bon état',
-      bizDef: 'Votre entreprise', partyDef: 'Nom du client', guest: 'Client', itemDef: 'Article', powered: 'Propulsé par QueckBiz',
-      cardTitle: 'Style, paiement et données enregistrées', template: 'Modèle', tplClassic: 'Classique', tplModern: 'Moderne (en-tête coloré)', tplMinimal: 'Minimal (noir et blanc)', accent: 'Couleur d\'accent',
-      shipUi: 'Livraison / frais supplémentaires (hors taxe)', paidUi: 'Montant déjà payé (acompte)', payUi: 'Coordonnées de paiement (banque, IBAN/RIB, PayPal…)', payPh: 'Banque : ...\nIBAN / RIB : ...\nPayPal : ...',
-      clients: 'Clients enregistrés', suppliers: 'Fournisseurs enregistrés', saveClient: '+ Enregistrer ce client', saveSupplier: '+ Enregistrer ce fournisseur', delSel: 'Supprimer la sélection', needName: 'Saisissez d\'abord le nom.',
-      sigUi: 'Signature (facultatif) : dessinez au doigt ou à la souris, ou importez une image', clear: 'Effacer', upSig: 'Importer une signature', sigBig: 'L\'image de la signature doit faire moins de 1 Mo.',
-      remember: 'Mémoriser mes informations, ma signature et mes contacts sur cet appareil uniquement', forget: 'Effacer les données enregistrées', confirmForget: 'Supprimer de cet appareil les informations, la signature et les contacts enregistrés ?',
-      popup: 'Autorisez les pop-ups pour imprimer ou enregistrer en PDF.', storeFail: 'Enregistrement impossible sur cet appareil (stockage bloqué ou plein).'
-    },
-    ar: {
-      title: { moroccan: 'فاتورة', deliverynote: 'سند التسليم', invoice: 'فاتورة', estimate: 'عرض سعر', proforma: 'فاتورة أولية', creditnote: 'إشعار دائن', purchaseorder: 'أمر شراء', receipt: 'إيصال' },
-      noLbl: { moroccan: 'رقم الفاتورة', deliverynote: 'رقم سند التسليم', invoice: 'رقم الفاتورة', estimate: 'رقم العرض', proforma: 'رقم الفاتورة الأولية', creditnote: 'رقم الإشعار', purchaseorder: 'رقم الأمر', receipt: 'رقم الإيصال' },
-      date: 'التاريخ', due: 'الاستحقاق', valid: 'صالح حتى', expiry: 'ينتهي في', delivery: 'التسليم', origInv: 'الفاتورة الأصلية', paymentMethod: 'طريقة الدفع', reason: 'السبب',
-      from: 'من', billTo: 'إلى', preparedFor: 'إلى', creditTo: 'إلى', buyer: 'المشتري', vendor: 'المورد', customer: 'العميل',
-      desc: 'الوصف', item: 'الصنف', sku: 'الرمز', qty: 'الكمية', price: 'السعر', amount: 'المبلغ',
-      subtotal: 'المجموع الفرعي', discount: 'خصم', tax: 'ضريبة', shipping: 'الشحن / رسوم', total: 'الإجمالي', creditTotal: 'إجمالي الإشعار', paid: 'المدفوع', balance: 'المتبقي',
-      payDetails: 'تفاصيل الدفع', notes: 'ملاحظات', terms: 'الشروط والأحكام', thanks: '', signature: 'التوقيع المعتمد',
-      ice: 'ICE', ifNo: 'التعريف الجبائي', rc: 'السجل التجاري', tp: 'الضريبة المهنية', clientIce: 'ICE العميل', subtotalHT: 'المجموع دون احتساب الضريبة', taxMA: 'الضريبة على القيمة المضافة', totalTTC: 'المجموع مع احتساب الضريبة', payTerms: 'شروط الأداء', words: '',
-      seller: 'المرسل', deliverTo: 'يُسلَّم إلى', orderRef: 'مرجع الطلب', transport: 'الناقل / المركبة', totalQty: 'مجموع الكميات', deliveredBy: 'المسلِّم (الختم والتوقيع)', receivedBy: 'المستلِم (الاسم، التاريخ، الختم والتوقيع)', goodCond: 'تم استلام البضاعة في حالة جيدة',
-      bizDef: 'شركتك', partyDef: 'اسم العميل', guest: 'زبون', itemDef: 'صنف', powered: 'بواسطة QueckBiz',
-      cardTitle: 'الأسلوب والدفع والبيانات المحفوظة', template: 'القالب', tplClassic: 'كلاسيكي', tplModern: 'عصري (ترويسة ملونة)', tplMinimal: 'بسيط (أبيض وأسود)', accent: 'اللون الرئيسي',
-      shipUi: 'الشحن / رسوم إضافية (بدون ضريبة)', paidUi: 'المبلغ المدفوع مسبقاً (عربون)', payUi: 'تفاصيل الدفع (البنك، IBAN/RIB، PayPal…)', payPh: 'البنك: ...\nIBAN / RIB: ...\nPayPal: ...',
-      clients: 'العملاء المحفوظون', suppliers: 'الموردون المحفوظون', saveClient: '+ حفظ هذا العميل', saveSupplier: '+ حفظ هذا المورد', delSel: 'حذف المحدد', needName: 'أدخل الاسم أولاً.',
-      sigUi: 'التوقيع (اختياري): ارسم بإصبعك أو بالفأرة، أو ارفع صورة', clear: 'مسح', upSig: 'رفع توقيع', sigBig: 'يجب أن يكون حجم صورة التوقيع أقل من 1 ميغابايت.',
-      remember: 'تذكّر بيانات نشاطي وتوقيعي وجهات الاتصال على هذا الجهاز فقط', forget: 'مسح البيانات المحفوظة', confirmForget: 'حذف بيانات النشاط والتوقيع وجهات الاتصال المحفوظة من هذا الجهاز؟',
-      popup: 'اسمح بالنوافذ المنبثقة للطباعة أو الحفظ كـ PDF.', storeFail: 'تعذّر الحفظ على هذا الجهاز (التخزين محظور أو ممتلئ).'
     }
   }[LANG];
 
