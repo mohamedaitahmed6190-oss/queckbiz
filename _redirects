@@ -70,4 +70,3 @@
 # ===== Arabic blog posts: .html -> clean URL =====
 
 # ===== www -> apex (non-www canonical) =====
-https://www.queckbiz.com/* https://queckbiz.com/:splat 301!
