@@ -188,10 +188,18 @@
     function g(id){return document.getElementById(id);}
     function usd(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
     function num(id){var v=parseFloat(g(id).value);return isFinite(v)?v:NaN;}
-    function wire(ids,fn){ids.forEach(function(i){g(i).addEventListener('input',fn);g(i).addEventListener('change',fn);});}
-function calc(){var h=num('hr'),w=num('hpw'),k=num('wk'),s=num('sal');var okA=isFinite(h)&&h>=0&&isFinite(w)&&w>0&&isFinite(k)&&k>0;var okB=isFinite(s)&&s>0&&isFinite(w)&&w>0&&isFinite(k)&&k>0;
+    function wire(ids,fn){ids.forEach(function(i){var run=function(){calculationReady=true;fn();};g(i).addEventListener('input',run);g(i).addEventListener('change',run);});}
+var calculationReady = false, calculationTracked = false;
+    function trackCalculationCompleted() {
+      if (calculationReady && !calculationTracked && localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_calculation_completed', { tool_name: 'hourly_to_salary_calculator' });
+        calculationTracked = true;
+      }
+    }
+    function calc(){var h=num('hr'),w=num('hpw'),k=num('wk'),s=num('sal');var okA=isFinite(h)&&h>=0&&isFinite(w)&&w>0&&isFinite(k)&&k>0;var okB=isFinite(s)&&s>0&&isFinite(w)&&w>0&&isFinite(k)&&k>0;
  g('res').style.display=(okA||okB)?'':'none';g('hint').style.display=(okA||okB)?'none':'';if(!(okA||okB))return;
  var yr=okB?s:h*w*k;g('o_year').textContent=usd(yr);g('o_month').textContent=usd(yr/12);g('o_week').textContent=usd(yr/k);g('o_day').textContent=usd(yr/k/5);g('o_hr').textContent=usd(yr/(w*k))+' / hour';}
+      trackCalculationCompleted();
  wire(['hr','hpw','wk','sal'],calc);calc();
   </script>
 
