@@ -188,10 +188,18 @@
     function g(id){return document.getElementById(id);}
     function usd(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
     function num(id){var v=parseFloat(g(id).value);return isFinite(v)?v:NaN;}
-    function wire(ids,fn){ids.forEach(function(i){g(i).addEventListener('input',fn);g(i).addEventListener('change',fn);});}
-function calc(){var a=num('amt'),d=num('days'),r=num('rate'),f=num('flat');if(!isFinite(f))f=0;
+    function wire(ids,fn){ids.forEach(function(i){var run=function(){calculationReady=true;fn();};g(i).addEventListener('input',run);g(i).addEventListener('change',run);});}
+var calculationReady = false, calculationTracked = false;
+    function trackCalculationCompleted() {
+      if (calculationReady && !calculationTracked && localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_calculation_completed', { tool_name: 'late_payment_fee_calculator' });
+        calculationTracked = true;
+      }
+    }
+    function calc(){var a=num('amt'),d=num('days'),r=num('rate'),f=num('flat');if(!isFinite(f))f=0;
  var ok=isFinite(a)&&a>0&&isFinite(d)&&d>=0&&isFinite(r)&&r>=0;g('res').style.display=ok?'':'none';g('hint').style.display=ok?'none':'';if(!ok)return;
  var fee=a*(r/100)*(d/30);g('o_fee').textContent=usd(fee);g('o_flat').textContent=usd(f);g('o_total').textContent=usd(a+fee+f);g('o_ann').textContent=(r*12).toFixed(2)+'% per year (simple)';g('o_day').textContent=usd(a*(r/100)/30);}
+      trackCalculationCompleted();
  wire(['amt','days','rate','flat'],calc);calc();
   </script>
 
