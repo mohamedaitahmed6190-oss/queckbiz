@@ -11,13 +11,73 @@
 /blog/auto-entrepreneur-invoice-morocco /blog/ 301
 /blog/morocco-e-invoicing-2026 /blog/ 301
 
-# ===== Arabic/French versions removed: send to English equivalents =====
-/ar /  301
-/fr /  301
-/ar/ /  301
-/fr/ /  301
-/ar/* /:splat 301
-/fr/* /:splat 301
+# ===== Legacy Arabic/French URLs: exact 1:1 English mappings only =====
+# Keep redirects specific. Do not use /ar/* or /fr/* catch-all rules:
+# unmatched legacy URLs should return a real 404 instead of a misleading homepage/content redirect.
+
+/ar / 301
+/ar/ / 301
+/fr / 301
+/fr/ / 301
+/fr/blog /blog/ 301
+/fr/blog/ /blog/ 301
+
+# Root-level legacy pages with verified English equivalents
+/ar/plumber-invoice-template /plumber-invoice-template 301
+/ar/invoice-templates /invoice-templates 301
+/fr/electrician-invoice-template /electrician-invoice-template 301
+/fr/receipt /receipt 301
+
+# Arabic blog URLs with verified English equivalents
+/ar/blog/how-to-invoice-international-clients /blog/how-to-invoice-international-clients 301
+/ar/blog/how-to-invoice-international-clients.html /blog/how-to-invoice-international-clients 301
+/ar/blog/invoice-numbering-system /blog/invoice-numbering-system 301
+/ar/blog/invoice-numbering-system.html /blog/invoice-numbering-system 301
+/ar/blog/proforma-invoice-guide /blog/proforma-invoice-guide 301
+/ar/blog/proforma-invoice-guide.html /blog/proforma-invoice-guide 301
+/ar/blog/invoice-vs-bill-vs-statement /blog/invoice-vs-bill-vs-statement 301
+
+# French blog URLs with verified English equivalents
+/fr/blog/business-registration-guide /blog/business-registration-guide 301
+/fr/blog/business-registration-guide.html /blog/business-registration-guide 301
+/fr/blog/cash-flow-management-tips /blog/cash-flow-management-tips 301
+/fr/blog/cash-flow-management-tips.html /blog/cash-flow-management-tips 301
+/fr/blog/client-contract-essentials /blog/client-contract-essentials 301
+/fr/blog/client-contract-essentials.html /blog/client-contract-essentials 301
+/fr/blog/credit-note-explained /blog/credit-note-explained 301
+/fr/blog/credit-note-explained.html /blog/credit-note-explained 301
+/fr/blog/delivery-note-vs-delivery-order /blog/delivery-note-vs-delivery-order 301
+/fr/blog/delivery-note-vs-invoice /blog/delivery-note-vs-invoice 301
+/fr/blog/digital-tools-small-business /blog/digital-tools-small-business 301
+/fr/blog/digital-tools-small-business.html /blog/digital-tools-small-business 301
+/fr/blog/how-to-create-professional-invoice /blog/how-to-create-professional-invoice 301
+/fr/blog/how-to-create-professional-invoice.html /blog/how-to-create-professional-invoice 301
+/fr/blog/how-to-organize-business-documents /blog/how-to-organize-business-documents 301
+/fr/blog/how-to-organize-business-documents.html /blog/how-to-organize-business-documents 301
+/fr/blog/how-to-price-freelance-services /blog/how-to-price-freelance-services 301
+/fr/blog/how-to-price-freelance-services.html /blog/how-to-price-freelance-services 301
+/fr/blog/how-to-send-payment-reminders /blog/how-to-send-payment-reminders 301
+/fr/blog/how-to-send-payment-reminders.html /blog/how-to-send-payment-reminders 301
+/fr/blog/how-to-write-receipt /blog/how-to-write-receipt 301
+/fr/blog/how-to-write-receipt.html /blog/how-to-write-receipt 301
+/fr/blog/invoice-template-elements /blog/invoice-template-elements 301
+/fr/blog/invoice-template-elements.html /blog/invoice-template-elements 301
+/fr/blog/invoice-vs-bill-vs-statement /blog/invoice-vs-bill-vs-statement 301
+/fr/blog/invoice-vs-bill-vs-statement.html /blog/invoice-vs-bill-vs-statement 301
+/fr/blog/payment-terms-net-30-explained /blog/payment-terms-net-30-explained 301
+/fr/blog/payment-terms-net-30-explained.html /blog/payment-terms-net-30-explained 301
+/fr/blog/proforma-invoice-guide /blog/proforma-invoice-guide 301
+/fr/blog/proforma-invoice-guide.html /blog/proforma-invoice-guide 301
+/fr/blog/purchase-order-guide /blog/purchase-order-guide 301
+/fr/blog/purchase-order-guide.html /blog/purchase-order-guide 301
+/fr/blog/retainer-agreements-explained /blog/retainer-agreements-explained 301
+/fr/blog/retainer-agreements-explained.html /blog/retainer-agreements-explained 301
+/fr/blog/small-business-bookkeeping-basics /blog/small-business-bookkeeping-basics 301
+/fr/blog/small-business-bookkeeping-basics.html /blog/small-business-bookkeeping-basics 301
+/fr/blog/understanding-sales-tax /blog/understanding-sales-tax 301
+/fr/blog/understanding-sales-tax.html /blog/understanding-sales-tax 301
+/fr/blog/why-business-needs-website /blog/why-business-needs-website 301
+/fr/blog/why-business-needs-website.html /blog/why-business-needs-website 301
 
 # ===== Root pages (EN): .html -> clean URL =====
 /about.html /about 301
