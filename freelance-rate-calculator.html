@@ -188,11 +188,19 @@
     function g(id){return document.getElementById(id);}
     function usd(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
     function num(id){var v=parseFloat(g(id).value);return isFinite(v)?v:NaN;}
-    function wire(ids,fn){ids.forEach(function(i){g(i).addEventListener('input',fn);g(i).addEventListener('change',fn);});}
-function calc(){var inc=num('income'),tx=num('tax'),ex=num('exp'),wk=num('weeks'),hr=num('hours'),bl=num('bill');
+    function wire(ids,fn){ids.forEach(function(i){var run=function(){calculationReady=true;fn();};g(i).addEventListener('input',run);g(i).addEventListener('change',run);});}
+var calculationReady = false, calculationTracked = false;
+    function trackCalculationCompleted() {
+      if (calculationReady && !calculationTracked && localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_calculation_completed', { tool_name: 'freelance_rate_calculator' });
+        calculationTracked = true;
+      }
+    }
+    function calc(){var inc=num('income'),tx=num('tax'),ex=num('exp'),wk=num('weeks'),hr=num('hours'),bl=num('bill');
  var ok=[inc,tx,ex,wk,hr,bl].every(isFinite)&&tx<100&&bl>0&&bl<=100&&wk>0&&hr>0;g('res').style.display=ok?'':'none';g('hint').style.display=ok?'none':'';if(!ok)return;
  var gross=inc/(1-tx/100)+ex, bh=wk*hr*bl/100, rate=gross/bh;
  g('o_rate').textContent=usd(rate)+' / hour';g('o_gross').textContent=usd(gross);g('o_bill').textContent=Math.round(bh).toLocaleString('en-US');g('o_day').textContent=usd(rate*8);g('o_month').textContent=usd(gross/12);}
+      trackCalculationCompleted();
  wire(['income','tax','exp','weeks','hours','bill'],calc);calc();
   </script>
 
