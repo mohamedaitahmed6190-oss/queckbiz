@@ -325,11 +325,17 @@
         '<div style="margin-top:1.5rem;padding:1rem;background:#fef3c7;border:1px solid #f59e0b;border-radius:6px;font-size:.875rem;color:#92400e"><strong>IMPORTANT:</strong> This is a proforma invoice for quotation purposes only. It is not a final tax invoice and does not constitute a demand for payment. A formal invoice will be issued upon acceptance and confirmation of order.</div>';
 
       document.getElementById('profContent').innerHTML = html;
+      if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_preview_generated', { tool_name: 'proforma_invoice' });
+      }
       document.getElementById('previewPlaceholder').style.display = 'none';
       document.getElementById('profPreview').style.display = 'block';
     }
 
     function printProforma() {
+      if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_print_requested', { tool_name: 'proforma_invoice' });
+      }
       if (document.getElementById('profPreview').style.display === 'none') generatePreview();
       setTimeout(function() {
         var printContent = document.getElementById('profContent').innerHTML;
