@@ -349,5 +349,17 @@
     })();
   </script>
   <script>/*theme-toggle*/(function(){var b=document.getElementById('themeToggle');if(!b)return;var moon=document.getElementById('moon'),sun=document.getElementById('sun');function sync(){var d=document.documentElement.getAttribute('data-theme')==='dark';if(moon)moon.style.display=d?'none':'block';if(sun)sun.style.display=d?'block':'none';}sync();b.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark';if(d){document.documentElement.removeAttribute('data-theme');localStorage.setItem('theme','light');}else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('theme','dark');}sync();});})();</script>
+
+<script>
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('.cta-box .cta-btn');
+    if (!link || localStorage.getItem('cookiesAccepted') !== 'true' || typeof gtag !== 'function') return;
+    gtag('event', 'tool_cta_click', {
+      tool_name: link.getAttribute('href') === '/deliverynote' ? 'delivery_note' : 'invoice',
+      cta_text: link.textContent.trim(),
+      source_page: location.pathname
+    });
+  });
+</script>
 </body>
 </html>

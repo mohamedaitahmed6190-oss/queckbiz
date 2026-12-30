@@ -324,11 +324,17 @@
         '<div style="margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;font-size:.875rem;color:#475569"><div style="border-top:1px solid #ccc;padding-top:.5rem">Authorized By<br><br>Signature: ________________</div><div style="border-top:1px solid #ccc;padding-top:.5rem">Date: ________________</div></div>';
 
       document.getElementById('poContent').innerHTML = html;
+      if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_preview_generated', { tool_name: 'purchase_order' });
+      }
       document.getElementById('previewPlaceholder').style.display = 'none';
       document.getElementById('poPreview').style.display = 'block';
     }
 
     function printPO() {
+      if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_print_requested', { tool_name: 'purchase_order' });
+      }
       if (document.getElementById('poPreview').style.display === 'none') generatePreview();
       setTimeout(function() {
         var printContent = document.getElementById('poContent').innerHTML;
