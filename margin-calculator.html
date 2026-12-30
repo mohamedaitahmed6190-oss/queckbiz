@@ -190,6 +190,13 @@
     function g(id) { return document.getElementById(id); }
     function fmt(x, cur) { return x.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' ' + cur; }
     function pc(x) { return (Math.round(x*100)/100).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' %'; }
+    var calculationReady = false, calculationTracked = false;
+    function trackCalculationCompleted() {
+      if (calculationReady && !calculationTracked && localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_calculation_completed', { tool_name: 'margin_calculator' });
+        calculationTracked = true;
+      }
+    }
     function calc() {
       var mode = g('mMode').value, cur = g('mCur').value, cost = parseFloat(g('mCost').value), qty = parseFloat(g('mQty').value) || 1;
       g('mPctWrap').style.display = mode === 'price' ? '' : 'none'; g('mPriceWrap').style.display = mode === 'margin' ? '' : 'none'; g('mBasisWrap').style.display = mode === 'price' ? '' : 'none';
@@ -203,8 +210,9 @@
       g('m_rMargin').textContent = pc(profit / price * 100); g('m_rMarkup').textContent = pc(profit / cost * 100);
       g('m_rCoef').textContent = (Math.round(price / cost * 1000) / 1000).toString(); g('m_rTotal').textContent = fmt(profit * qty, cur);
       last = fmt(price, cur) + ' | ' + g('m_rMargin').textContent + ' | ' + g('m_rMarkup').textContent;
+      trackCalculationCompleted();
     }
-    ['mMode','mCost','mCur','mPct','mPrice','mBasis','mQty'].forEach(function (id) { g(id).addEventListener('input', calc); g(id).addEventListener('change', calc); });
+    ['mMode','mCost','mCur','mPct','mPrice','mBasis','mQty'].forEach(function (id) { g(id).addEventListener('input', function(){ calculationReady = true; calc(); }); g(id).addEventListener('change', function(){ calculationReady = true; calc(); }); });
     g('mCopy').addEventListener('click', function () { var b = this.querySelector('span'), old = b.textContent; var done = function () { b.textContent = COPIED; setTimeout(function () { b.textContent = old; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(last).then(done, done); else done(); });
   </script>
 
