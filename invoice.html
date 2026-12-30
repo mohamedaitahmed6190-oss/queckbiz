@@ -337,11 +337,17 @@
         (notes ? '<div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.875rem;color:#475569"><strong>Notes:</strong><br>' + notes + '</div>' : '');
 
       document.getElementById('invoiceContent').innerHTML = html;
+      if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_preview_generated', { tool_name: 'invoice' });
+      }
       document.getElementById('previewPlaceholder').style.display = 'none';
       document.getElementById('invoicePreview').style.display = 'block';
     }
 
     function printInvoice() {
+      if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_print_dialog_opened', { tool_name: 'invoice' });
+      }
       if (document.getElementById('invoicePreview').style.display === 'none') generatePreview();
       setTimeout(function() {
         var printContent = document.getElementById('invoiceContent').innerHTML;
