@@ -15,11 +15,11 @@
 # Keep redirects specific. Do not use /ar/* or /fr/* catch-all rules:
 # unmatched legacy URLs should return a real 404 instead of a misleading homepage/content redirect.
 
-/ar /
-/ar/ /
-/fr /
-/fr/ /
-/fr/blog /blog/
+/ar / 301
+/ar/ / 301
+/fr / 301
+/fr/ / 301
+/fr/blog /blog/ 301
 /fr/blog/ /blog/ 301
 
 # Root-level legacy pages with verified English equivalents
