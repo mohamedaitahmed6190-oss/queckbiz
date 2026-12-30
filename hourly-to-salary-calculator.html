@@ -198,8 +198,9 @@ var calculationReady = false, calculationTracked = false;
     }
     function calc(){var h=num('hr'),w=num('hpw'),k=num('wk'),s=num('sal');var okA=isFinite(h)&&h>=0&&isFinite(w)&&w>0&&isFinite(k)&&k>0;var okB=isFinite(s)&&s>0&&isFinite(w)&&w>0&&isFinite(k)&&k>0;
  g('res').style.display=(okA||okB)?'':'none';g('hint').style.display=(okA||okB)?'none':'';if(!(okA||okB))return;
- var yr=okB?s:h*w*k;g('o_year').textContent=usd(yr);g('o_month').textContent=usd(yr/12);g('o_week').textContent=usd(yr/k);g('o_day').textContent=usd(yr/k/5);g('o_hr').textContent=usd(yr/(w*k))+' / hour';}
+ var yr=okB?s:h*w*k;g('o_year').textContent=usd(yr);g('o_month').textContent=usd(yr/12);g('o_week').textContent=usd(yr/k);g('o_day').textContent=usd(yr/k/5);g('o_hr').textContent=usd(yr/(w*k))+' / hour';
       trackCalculationCompleted();
+}
  wire(['hr','hpw','wk','sal'],calc);calc();
   </script>
 
