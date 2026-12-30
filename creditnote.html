@@ -325,11 +325,17 @@
         (notes ? '<div style="margin-top:1rem;font-size:.875rem;color:#475569"><strong>Notes:</strong><br>' + notes + '</div>' : '');
 
       document.getElementById('cnContent').innerHTML = html;
+      if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_preview_generated', { tool_name: 'credit_note' });
+      }
       document.getElementById('previewPlaceholder').style.display = 'none';
       document.getElementById('cnPreview').style.display = 'block';
     }
 
     function printCN() {
+      if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_print_requested', { tool_name: 'credit_note' });
+      }
       if (document.getElementById('cnPreview').style.display === 'none') generatePreview();
       setTimeout(function() {
         var printContent = document.getElementById('cnContent').innerHTML;
