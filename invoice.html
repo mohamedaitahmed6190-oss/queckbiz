@@ -346,7 +346,7 @@
 
     function printInvoice() {
       if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
-        gtag('event', 'tool_print_dialog_opened', { tool_name: 'invoice' });
+        gtag('event', 'tool_print_requested', { tool_name: 'invoice' });
       }
       if (document.getElementById('invoicePreview').style.display === 'none') generatePreview();
       setTimeout(function() {
