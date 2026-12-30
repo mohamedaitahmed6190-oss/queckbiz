@@ -207,6 +207,13 @@
       if (setCur) document.getElementById('vCur').value = R.cur;
       calc();
     }
+    var calculationReady = false, calculationTracked = false;
+    function trackCalculationCompleted() {
+      if (calculationReady && !calculationTracked && localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_calculation_completed', { tool_name: 'vat_calculator' });
+        calculationTracked = true;
+      }
+    }
     function calc() {
       var R = REG[document.getElementById('vRegion').value];
       var a = parseFloat(document.getElementById('vAmount').value), cur = document.getElementById('vCur').value;
@@ -219,8 +226,9 @@
       net = Math.round(net*100)/100; gross = Math.round(gross*100)/100; var tax = Math.round((gross-net)*100)/100;
       document.getElementById('v_ht').textContent = fmt(net, cur); document.getElementById('v_vat').textContent = fmt(tax, cur); document.getElementById('v_ttc').textContent = fmt(gross, cur);
       last = 'Net ' + fmt(net, cur) + ' | ' + R.n + ' ' + fmt(tax, cur) + ' | Gross ' + fmt(gross, cur);
+      trackCalculationCompleted();
     }
-    ['vMode','vAmount','vCur','vRate','vCustom'].forEach(function (id) { document.getElementById(id).addEventListener('input', calc); document.getElementById(id).addEventListener('change', calc); });
+    ['vMode','vAmount','vCur','vRate','vCustom'].forEach(function (id) { document.getElementById(id).addEventListener('input', function(){ calculationReady = true; calc(); }); document.getElementById(id).addEventListener('change', function(){ calculationReady = true; calc(); }); });
     document.getElementById('vRegion').addEventListener('change', function () { region(true); });
     region(true);
     document.getElementById('vCopy').addEventListener('click', function () { var b = this.querySelector('span'), old = b.textContent; var done = function () { b.textContent = COPIED; setTimeout(function () { b.textContent = old; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(last).then(done, done); else done(); });
