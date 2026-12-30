@@ -333,7 +333,7 @@
 
     function printPO() {
       if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
-        gtag('event', 'tool_print_dialog_opened', { tool_name: 'purchase_order' });
+        gtag('event', 'tool_print_requested', { tool_name: 'purchase_order' });
       }
       if (document.getElementById('poPreview').style.display === 'none') generatePreview();
       setTimeout(function() {
