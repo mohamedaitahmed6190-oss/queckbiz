@@ -325,11 +325,17 @@
         (validDate ? '<div style="margin-top:1rem;font-size:.875rem;color:#475569;font-style:italic">This estimate is valid until ' + validDate + '.</div>' : '');
 
       document.getElementById('estContent').innerHTML = html;
+      if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_preview_generated', { tool_name: 'estimate' });
+      }
       document.getElementById('previewPlaceholder').style.display = 'none';
       document.getElementById('estPreview').style.display = 'block';
     }
 
     function printEstimate() {
+      if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_print_requested', { tool_name: 'estimate' });
+      }
       if (document.getElementById('estPreview').style.display === 'none') generatePreview();
       setTimeout(function() {
         var printContent = document.getElementById('estContent').innerHTML;

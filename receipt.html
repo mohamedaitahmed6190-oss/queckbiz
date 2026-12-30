@@ -319,11 +319,17 @@
         '<div style="margin-top:1.5rem;font-size:.75rem;color:#94a3b8">' + thanks + '<br>Powered by QueckBiz</div>';
 
       document.getElementById('receiptContent').innerHTML = html;
+      if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_preview_generated', { tool_name: 'receipt' });
+      }
       document.getElementById('previewPlaceholder').style.display = 'none';
       document.getElementById('receiptPreview').style.display = 'block';
     }
 
     function printReceipt() {
+      if (localStorage.getItem('cookiesAccepted') === 'true' && typeof gtag === 'function') {
+        gtag('event', 'tool_print_requested', { tool_name: 'receipt' });
+      }
       if (document.getElementById('receiptPreview').style.display === 'none') generatePreview();
       setTimeout(function() {
         var printContent = document.getElementById('receiptContent').innerHTML;
